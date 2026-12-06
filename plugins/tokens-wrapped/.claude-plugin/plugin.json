@@ -1,0 +1,8 @@
+{
+  "name": "tokens-wrapped",
+  "description": "Your year in Claude Code, Wrapped style: totals the tokens you burned from your local session logs and renders shareable story (1080x1920) and post (1080x1080) cards.",
+  "version": "0.1.0",
+  "author": { "name": "Abderraouf" },
+  "keywords": ["wrapped", "tokens", "usage", "stats", "year-in-review"],
+  "license": "MIT"
+}
