@@ -1,10 +1,16 @@
 # Claude Code Wrapped
 
-Your year in Claude Code, Wrapped style. One command totals the tokens you burned from your **local** Claude Code session logs and renders shareable images:
+Your year in Claude Code as **Spotify Wrapped–style** images. One command totals the tokens you burned from your **local** Claude Code session logs and drafts shareable cards in the look of Spotify Wrapped 2026:
 
 - **Story** 1080×1920 (Instagram / LinkedIn stories)
 - **Post** 1080×1080 (LinkedIn / X / Instagram feed)
-- 4 styles: `glow` (tokens burned) and `glow-streak` (longest streak) from the original Figma design, plus `terminal` and `receipt`
+
+| Style | Card |
+| --- | --- |
+| `glow` | **My Tokens Burned**: your total, lime glow |
+| `glow-streak` | **My Longest Streak**: days in a row, violet glow |
+| `model-twin` | **My Model Twin**: main model, peak hour, streak, top project, favourite day |
+| `top-artist` | **My Top Artist**: Claude as your #1 artist, with tokens and sessions on the trading card |
 
 ![Preview of all styles with sample data](docs/preview.jpg)
 
@@ -39,7 +45,7 @@ You can also run the script directly: `node plugins/tokens-wrapped/skills/wrappe
 | Flag | What it does |
 | --- | --- |
 | `2026` or `--year 2026` | Year to wrap (default: current year) |
-| `--styles glow,glow-streak` | Pick styles (default: all four) |
+| `--styles glow,model-twin` | Pick styles (default: all four) |
 | `--formats story,post` | Pick sizes (default: both) |
 | `--hide-projects` | Keep project names off the images |
 | `--tagline "line one\|line **two**"` | Replace the line under the number on the glow card |
@@ -55,7 +61,7 @@ PNGs are exported with headless Chrome, Edge, Brave or Chromium if one is instal
 
 ## What's counted
 
-Every assistant response in your transcripts records its usage: input, output, cache writes and cache reads. The headline number is the sum of all four. Cache reads are usually most of it in agentic coding; the receipt card shows the split. Responses split across several log lines are counted once.
+Every assistant response in your transcripts records its usage: input, output, cache writes and cache reads. The headline number is the sum of all four. Cache reads are usually most of it in agentic coding; the JSON output and `stats.json` show the split. Responses split across several log lines are counted once.
 
 ## Heads up: keep a full year of history
 
@@ -71,4 +77,6 @@ Node.js 18+. No npm dependencies.
 
 ## Credits
 
-Fonts: Encode Sans Expanded, Figtree and JetBrains Mono, both under the SIL Open Font License (see `skills/wrapped/assets/fonts`). Not affiliated with Anthropic or Spotify.
+Designs adapted from the *Spotify Wrapped 2026 – 33 Editable Designs* Figma Community file. Fonts: Encode Sans Expanded and Figtree, under the SIL Open Font License (see `skills/wrapped/assets/fonts`).
+
+Not affiliated with, endorsed by or sponsored by Spotify or Anthropic. "Spotify" and "Wrapped" belong to Spotify; the cards use no Spotify logo.

@@ -1,6 +1,6 @@
 {
   "name": "claude-code-wrapped",
-  "description": "Claude Code Wrapped: your year of tokens burned as shareable story and post images.",
+  "description": "Claude Code Wrapped: your year of tokens burned as Spotify Wrapped-style story and post images.",
   "owner": {
     "name": "Abderraouf"
   },
@@ -8,7 +8,7 @@
     {
       "name": "tokens-wrapped",
       "source": "./plugins/tokens-wrapped",
-      "description": "Your year in Claude Code, Wrapped style: tokens burned, sessions, streaks and top projects as shareable story and post images."
+      "description": "Your year in Claude Code as Spotify Wrapped-style images: tokens burned, longest streak, model twin and top artist cards."
     }
   ]
 }

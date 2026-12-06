@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Claude Code Wrapped: totals your Claude Code token usage for a year and renders
-// Wrapped-style story (1080x1920) and post (1080x1080) cards.
-// Usage: node wrapped.mjs [--year 2026] [--out DIR] [--styles glow,glow-streak,terminal,receipt]
+// Spotify Wrapped-style story (1080x1920) and post (1080x1080) cards.
+// Usage: node wrapped.mjs [--year 2026] [--out DIR] [--styles glow,glow-streak,model-twin,top-artist]
 //        [--formats story,post] [--hide-projects] [--tagline "line one|line **two**"]
 //        [--title "My Tokens Burned"] [--handle "@you"] [--no-png] [--open] [--demo] [--json]
 import fs from "node:fs";

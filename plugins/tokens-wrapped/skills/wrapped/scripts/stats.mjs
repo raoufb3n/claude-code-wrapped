@@ -163,7 +163,7 @@ export function demoStats(year) {
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const projects = ["nafida-design-system", "portfolio-site", "content-library", "api-gateway", "dotfiles"];
-  const models = ["claude-opus-4-5-20251101", "claude-sonnet-4-5-20250929", "claude-haiku-4-5-20251001"];
+  const models = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"];
   for (let d = 0; d < 340; d++) {
     if (rnd() < 0.25) continue;
     const day = new Date(year, 0, 1 + d);

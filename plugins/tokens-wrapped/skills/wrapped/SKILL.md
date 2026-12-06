@@ -1,7 +1,7 @@
 ---
 name: wrapped
-description: Build a Wrapped-style year in review of the user's Claude Code token usage, with shareable story and post images.
-argument-hint: "[year] [--styles glow,glow-streak,terminal,receipt] [--formats story,post] [--hide-projects] [--tagline \"line one|line **two**\"] [--handle @you] [--demo]"
+description: Build a Spotify Wrapped-style year in review of the user's Claude Code token usage, with shareable story and post images.
+argument-hint: "[year] [--styles glow,glow-streak,model-twin,top-artist] [--formats story,post] [--hide-projects] [--tagline \"line one|line **two**\"] [--handle @you] [--demo]"
 disable-model-invocation: true
 allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/wrapped.mjs" *)
 ---
@@ -23,8 +23,8 @@ Create the user's Claude Code Wrapped.
 
 4. Coverage: if `summary.coverage.partial` is true, explain that Claude Code deletes session logs after `cleanupPeriodDays` days (30 by default), so the numbers only cover `coverage.from` to `coverage.to`. Offer to set `"cleanupPeriodDays": 400` in `~/.claude/settings.json` so next year's Wrapped covers the whole year. Only change that file if the user says yes, and keep their other settings.
 
-5. Note that the total includes cache reads, which are most of the tokens in agentic coding; the receipt card shows the breakdown.
+5. Note that the total includes cache reads, which are most of the tokens in agentic coding; give the split from `summary.totals`.
 
 6. Offer to draft a short LinkedIn or X caption for the post. Do not claim percentiles or rankings against other users: the plugin has no data about anyone else.
 
-Styles: `glow` (tokens burned, lime, from the original Figma design), `glow-streak` (longest streak, purple, same design family), `terminal`, `receipt`. Use `--hide-projects` if the user does not want project names on the images. `--tagline` replaces the line under the number on the glow card (use `|` for a line break and `**bold**`).
+Styles, all in the Spotify Wrapped 2026 look: `glow` (My Tokens Burned, lime), `glow-streak` (My Longest Streak, violet), `model-twin` (My Model Twin: main model, peak hour, streak, top project, favourite day), `top-artist` (My Top Artist trading card with tokens and sessions). Use `--hide-projects` if the user does not want project names on the images. `--tagline` replaces the line under the number on the glow card (use `|` for a line break and `**bold**`).
