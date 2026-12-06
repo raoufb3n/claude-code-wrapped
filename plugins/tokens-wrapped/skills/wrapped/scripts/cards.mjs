@@ -114,10 +114,10 @@ function glowFilter(id, rgb, layers) {
 const GLOW_THEMES = {
   lime: { bg: "bg-lime.jpg", title: "#d5ed8f", number: "#d2ea84", body: "#d5ed8f", rgb: "204,235,117",
     layers: [[6, 0.08], [30, 0.3], [60, 0.5]], titleImg: "title-tokens.png",
-    titleY: 679, numTop: 767.44, numLH: 378, numSize: 274.92, numTrack: -5.8, bodyTop: 1173, mascot: true },
+    titleY: 679, numTop: 767.44, numLH: 378, numSize: 274.92, numTrack: -5.8, bodyTop: 1173, mascot: true, mascotX: 54 },
   purple: { bg: "bg-purple.jpg", title: "#a8a7fb", number: "#a3a1f3", body: "#a8a7fb", rgb: "163,161,249",
     layers: [[6, 0.1], [60, 0.75]], titleTop: 573.61, titleLH: 76, titleSize: 63.42,
-    numTop: 586.42, numLH: 708, numSize: 515.02, numTrack: -18, bodyTop: 1235.27, mascot: false,
+    numTop: 586.42, numLH: 708, numSize: 515.02, numTrack: -18, bodyTop: 1235.27, mascot: true, mascotX: 51,
     // the square post has no Figma frame for this card, so the number is scaled down to fit
     post: { titleTop: 535, numTop: 600, numLH: 500, numSize: 380, bodyTop: 1150 } },
 };
@@ -165,7 +165,7 @@ function glowCard(theme, { title, value, body }, o, W, H) {
   const foot = (o.handle || "CLAUDE CODE/WRAPPED").toUpperCase();
   const fSize = Math.min(48.06, 640 / Math.max(1, textW(foot, "fig700", 1, -0.024)));
   out.push(`<text x="1014.19" y="${(footY + 45.3 + 28.75 + 48.06 * 0.35).toFixed(1)}" text-anchor="end" font-family="'Wrapped Body', sans-serif" font-weight="700" font-size="${fSize.toFixed(2)}" letter-spacing="-1.167" fill="${t.body}">${esc(foot)}</text>`);
-  if (t.mascot) out.push(mascot(54, footY + 9.4, t.body, "#1f1f1f"));
+  if (t.mascot) out.push(mascot(t.mascotX, footY + 9.4, t.body, "#1f1f1f"));
 
   return svg(W, H, ["ese-800", "ese-900", "fig-400", "fig-700"], out.join("\n"), glowFilter(fid, t.rgb, t.layers));
 }
