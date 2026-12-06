@@ -1,7 +1,7 @@
 {
   "name": "tokens-wrapped",
   "description": "Your year in Claude Code as Spotify Wrapped-style images: totals the tokens you burned from your local session logs and drafts shareable story (1080x1920) and post (1080x1080) cards.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Abderraouf"
   },

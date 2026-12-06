@@ -13,11 +13,13 @@ import { renderCard, STYLES, FORMATS, compact } from "./cards.mjs";
 
 function parseArgs(argv) {
   const o = { year: new Date().getFullYear(), styles: STYLES, formats: Object.keys(FORMATS), png: true };
-  // Claude may pass all arguments as one string; split it shell-style.
-  const toks = [];
-  for (const a of argv) {
+  // Claude may pass all arguments as one string; split that shell-style.
+  // Arguments the shell already split are kept whole, so paths and handles can contain spaces.
+  let toks = argv;
+  if (argv.length === 1 && /\s/.test(argv[0])) {
+    toks = [];
     const re = /"([^"]*)"|'([^']*)'|(\S+)/g; let m;
-    while ((m = re.exec(a))) toks.push(m[1] ?? m[2] ?? m[3]);
+    while ((m = re.exec(argv[0]))) toks.push(m[1] ?? m[2] ?? m[3]);
   }
   for (let i = 0; i < toks.length; i++) {
     const a = toks[i], next = () => toks[++i];

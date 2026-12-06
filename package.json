@@ -1,6 +1,6 @@
 {
   "name": "@raoufb3n/claude-code-wrapped",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Your year in Claude Code as Spotify Wrapped-style images, from your local session logs.",
   "type": "module",
   "bin": {
