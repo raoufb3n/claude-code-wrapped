@@ -21,7 +21,7 @@ Nothing is uploaded. The plugin reads `~/.claude/projects/**/*.jsonl` and writes
 Have Node.js 18+ and some Claude Code history on this computer? Run:
 
 ```bash
-npx github:raoufb3n/claude-code-wrapped
+npx @raoufb3n/claude-code-wrapped
 ```
 
 It reads your local Claude Code logs, prints your numbers, saves the cards to `./claude-wrapped-<year>` and opens the gallery. Add `--demo` for sample data or `--help` for every option.

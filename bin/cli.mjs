@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // npx entry point: same as the plugin's script, but prints a readable summary
-// and opens the gallery. Usage: npx github:raoufb3n/claude-code-wrapped [options]
+// and opens the gallery. Usage: npx @raoufb3n/claude-code-wrapped [options]
 const [major] = process.versions.node.split(".").map(Number);
 if (major < 18) {
   console.error(`Claude Code Wrapped needs Node.js 18 or later (you have ${process.versions.node}).`);
@@ -12,7 +12,7 @@ if (args.includes("--help") || args.includes("-h")) {
 
 Reads your local Claude Code logs (~/.claude/projects). Nothing is uploaded.
 
-Usage: npx github:raoufb3n/claude-code-wrapped [year] [options]
+Usage: npx @raoufb3n/claude-code-wrapped [year] [options]
 
   --styles glow,glow-streak,model-twin,top-artist   pick cards (default: all)
   --formats story,post     story 1080x1920, post 1080x1080 (default: both)

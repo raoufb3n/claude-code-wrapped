@@ -1,5 +1,5 @@
 {
-  "name": "claude-code-wrapped",
+  "name": "@raoufb3n/claude-code-wrapped",
   "version": "0.2.0",
   "description": "Your year in Claude Code as Spotify Wrapped-style images, from your local session logs.",
   "type": "module",
@@ -21,5 +21,14 @@
   "homepage": "https://github.com/raoufb3n/claude-code-wrapped",
   "author": "Abderraouf",
   "license": "MIT",
-  "keywords": ["claude-code", "wrapped", "spotify-wrapped", "tokens", "year-in-review"]
+  "keywords": [
+    "claude-code",
+    "wrapped",
+    "spotify-wrapped",
+    "tokens",
+    "year-in-review"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
