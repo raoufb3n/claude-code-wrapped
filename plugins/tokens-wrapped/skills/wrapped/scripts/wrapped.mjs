@@ -108,7 +108,7 @@ async function png(btn, w, h, name){
 }
 
 // Human-readable summary for the npx command.
-function pretty(s, out, html, cards, chrome) {
+function pretty(s, out, html, cards, chrome, wantPng) {
   const n = (x) => Math.round(x).toLocaleString("en-US");
   const hour = s.peakHour == null ? "–" : `${s.peakHour % 12 || 12} ${s.peakHour < 12 ? "AM" : "PM"}`;
   const L = [
@@ -128,7 +128,7 @@ function pretty(s, out, html, cards, chrome) {
   if (s.coverage?.partial) L.push(`  Only covers ${s.coverage.from} to ${s.coverage.to}: Claude Code deletes logs after cleanupPeriodDays`,
     `  (30 by default). Set "cleanupPeriodDays": 400 in ~/.claude/settings.json to keep a full year.`);
   L.push("", `  ${cards.length} cards in ${out}`, `  Gallery: ${html}`);
-  if (!chrome) L.push("  No Chrome/Edge found for PNGs: open the gallery and use the Download PNG buttons.");
+  if (wantPng && !chrome) L.push("  No Chrome/Edge found for PNGs: open the gallery and use the Download PNG buttons.");
   return L.filter((x) => x !== null).join("\n") + "\n";
 }
 
@@ -168,7 +168,7 @@ async function main() {
     const args = process.platform === "win32" ? ["/c", "start", "", html] : [html];
     try { spawn(cmd, args, { detached: true, stdio: "ignore" }).unref(); } catch { /* ignore */ }
   }
-  if (o.pretty) { console.log(pretty(stats, out, html, cards, chrome)); return; }
+  if (o.pretty) { console.log(pretty(stats, out, html, cards, chrome, o.png)); return; }
   console.log(JSON.stringify({
     outputDir: out, gallery: html,
     pngs: cards.filter((c) => c.pngFile).map((c) => c.pngFile),
