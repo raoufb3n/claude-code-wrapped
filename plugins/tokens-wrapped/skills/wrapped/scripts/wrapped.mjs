@@ -34,6 +34,7 @@ function parseArgs(argv) {
     else if (a === "--open") o.open = true;
     else if (a === "--demo") o.demo = true;
     else if (a === "--json") o.json = true;
+    else if (a === "--pretty") o.pretty = true;
   }
   if (!o.styles.length) o.styles = STYLES;
   if (!o.formats.length) o.formats = Object.keys(FORMATS);
@@ -106,12 +107,41 @@ async function png(btn, w, h, name){
 </script></body></html>`;
 }
 
+// Human-readable summary for the npx command.
+function pretty(s, out, html, cards, chrome) {
+  const n = (x) => Math.round(x).toLocaleString("en-US");
+  const hour = s.peakHour == null ? "–" : `${s.peakHour % 12 || 12} ${s.peakHour < 12 ? "AM" : "PM"}`;
+  const L = [
+    "",
+    `  Claude Code Wrapped ${s.year}${s.demo ? "  (sample data)" : ""}`,
+    "",
+    `  Tokens burned   ${compact(s.totals.total)}  (${n(s.totals.total)})`,
+    `  Sessions        ${n(s.sessions)} over ${s.activeDays} active days`,
+    `  Longest streak  ${s.longestStreak} days`,
+    s.busiestDay ? `  Busiest day     ${s.busiestDay.date}  (${compact(s.busiestDay.tokens)} tokens)` : null,
+    `  Peak hour       ${hour}`,
+    s.models[0] ? `  Main model      ${s.models[0].name}` : null,
+    s.topProjects[0] ? `  Top project     ${s.topProjects[0].name}` : null,
+    "",
+    `  Cache reads are ${Math.round((100 * s.totals.cacheRead) / Math.max(1, s.totals.total))}% of the total.`,
+  ];
+  if (s.coverage?.partial) L.push(`  Only covers ${s.coverage.from} to ${s.coverage.to}: Claude Code deletes logs after cleanupPeriodDays`,
+    `  (30 by default). Set "cleanupPeriodDays": 400 in ~/.claude/settings.json to keep a full year.`);
+  L.push("", `  ${cards.length} cards in ${out}`, `  Gallery: ${html}`);
+  if (!chrome) L.push("  No Chrome/Edge found for PNGs: open the gallery and use the Download PNG buttons.");
+  return L.filter((x) => x !== null).join("\n") + "\n";
+}
+
 async function main() {
   const o = parseArgs(process.argv.slice(2));
   const stats = o.demo ? demoStats(o.year) : await collect({ year: o.year });
   if (o.hideProjects) stats.topProjects = [];
   if (o.json) { console.log(JSON.stringify(stats, null, 2)); return; }
   if (!stats.apiCalls) {
+    if (o.pretty) {
+      console.error(`No Claude Code usage found for ${o.year} in ~/.claude/projects. Try --demo to see the cards with sample data.`);
+      process.exitCode = 2; return;
+    }
     console.log(JSON.stringify({ error: `No Claude Code usage found for ${o.year}.`, filesScanned: stats.filesScanned, coverage: stats.coverage }, null, 2));
     process.exitCode = 2; return;
   }
@@ -138,6 +168,7 @@ async function main() {
     const args = process.platform === "win32" ? ["/c", "start", "", html] : [html];
     try { spawn(cmd, args, { detached: true, stdio: "ignore" }).unref(); } catch { /* ignore */ }
   }
+  if (o.pretty) { console.log(pretty(stats, out, html, cards, chrome)); return; }
   console.log(JSON.stringify({
     outputDir: out, gallery: html,
     pngs: cards.filter((c) => c.pngFile).map((c) => c.pngFile),

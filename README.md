@@ -16,7 +16,19 @@ Your year in Claude Code as **Spotify Wrapped–style** images. One command tota
 
 Nothing is uploaded. The plugin reads `~/.claude/projects/**/*.jsonl` and writes files to a folder on your machine.
 
-## Try it
+## Quick start: one command, no install
+
+Have Node.js 18+ and some Claude Code history on this computer? Run:
+
+```bash
+npx github:raoufb3n/claude-code-wrapped
+```
+
+It reads your local Claude Code logs, prints your numbers, saves the cards to `./claude-wrapped-<year>` and opens the gallery. Add `--demo` for sample data or `--help` for every option.
+
+## Use it inside Claude Code
+
+With the plugin, Claude also writes a recap of your year and can draft a caption for your post.
 
 ```bash
 # load for one session straight from this folder
@@ -38,7 +50,7 @@ Or install from this marketplace:
 /plugin install tokens-wrapped@claude-code-wrapped
 ```
 
-You can also run the script directly: `node plugins/tokens-wrapped/skills/wrapped/scripts/wrapped.mjs --open`.
+From a clone you can also run `node bin/cli.mjs`.
 
 ## Options
 
@@ -73,7 +85,7 @@ Claude Code deletes session logs older than `cleanupPeriodDays` (30 days by defa
 
 ## Requirements
 
-Node.js 18+. No npm dependencies.
+Node.js 18+. No npm dependencies. PNG export uses Chrome, Edge, Brave or Chromium if installed.
 
 ## Credits
 

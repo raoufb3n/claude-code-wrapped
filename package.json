@@ -1,0 +1,25 @@
+{
+  "name": "claude-code-wrapped",
+  "version": "0.2.0",
+  "description": "Your year in Claude Code as Spotify Wrapped-style images, from your local session logs.",
+  "type": "module",
+  "bin": {
+    "claude-code-wrapped": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "plugins/tokens-wrapped/skills/wrapped/scripts/",
+    "plugins/tokens-wrapped/skills/wrapped/assets/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raoufb3n/claude-code-wrapped.git"
+  },
+  "homepage": "https://github.com/raoufb3n/claude-code-wrapped",
+  "author": "Abderraouf",
+  "license": "MIT",
+  "keywords": ["claude-code", "wrapped", "spotify-wrapped", "tokens", "year-in-review"]
+}
