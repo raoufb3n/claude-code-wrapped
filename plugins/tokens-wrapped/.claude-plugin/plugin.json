@@ -1,8 +1,19 @@
 {
   "name": "tokens-wrapped",
   "description": "Your year in Claude Code as Spotify Wrapped-style images: totals the tokens you burned from your local session logs and drafts shareable story (1080x1920) and post (1080x1080) cards.",
-  "version": "0.1.0",
-  "author": { "name": "Abderraouf" },
-  "keywords": ["wrapped", "spotify-wrapped", "tokens", "usage", "stats", "year-in-review"],
-  "license": "MIT"
+  "version": "0.2.0",
+  "author": {
+    "name": "Abderraouf"
+  },
+  "homepage": "https://github.com/raoufb3n/claude-code-wrapped",
+  "repository": "https://github.com/raoufb3n/claude-code-wrapped",
+  "license": "MIT",
+  "keywords": [
+    "wrapped",
+    "spotify-wrapped",
+    "tokens",
+    "usage",
+    "stats",
+    "year-in-review"
+  ]
 }
